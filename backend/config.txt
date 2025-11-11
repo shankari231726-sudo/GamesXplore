@@ -1,0 +1,16 @@
+class Config:
+    """Application configuration"""
+    
+    # MySQL Database Configuration
+    DB_HOST = 'localhost'
+    DB_USER = 'root'  # Change this to your MySQL username
+    DB_PASSWORD = ''  # Add your MySQL password here
+    DB_NAME = 'gamesxplore'
+    
+    # Flask Configuration
+    SECRET_KEY = 'your-secret-key-change-this-in-production'
+    DEBUG = True
+    
+    # Session Configuration
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = 'Lax'

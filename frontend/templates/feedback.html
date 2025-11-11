@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback - GamesXplore{% endblock %}
+
+{% block content %}
+<div class="feedback-container">
+    <header class="feedback-header">
+        <button id="backBtn" class="btn btn-back">← Back</button>
+        <h1 class="feedback-title">Game Feedback</h1>
+    </header>
+
+    <div class="feedback-card">
+        <div class="feedback-intro">
+            <p>We'd love to hear your thoughts about the game!</p>
+            <p class="feedback-subtitle">Your feedback helps us improve the gaming experience.</p>
+        </div>
+
+        <form id="feedbackForm" class="feedback-form" data-game-id="{{ game_id }}">
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <div id="ratingValue" class="rating-value">Click to rate</div>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Comments (Optional)</label>
+                <textarea 
+                    id="comment" 
+                    name="comment" 
+                    class="form-textarea" 
+                    placeholder="Tell us what you think about this game..."
+                    maxlength="500"
+                    rows="5"
+                ></textarea>
+                <div id="charCount" class="char-count">500 characters remaining</div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+                Submit Feedback
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/feedback.js') }}"></script>
+{% endblock %}

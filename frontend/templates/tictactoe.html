@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Tic Tac Toe - GamesXplore{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <header class="game-header">
+        <button id="backBtn" class="btn btn-back">← Back to Games</button>
+        <h1 class="game-title">⭕❌ Tic Tac Toe</h1>
+    </header>
+
+    <main class="game-content">
+        <div class="game-info">
+            <div class="game-status" id="gameStatus">Current Player: X</div>
+        </div>
+
+        <div class="tictactoe-board">
+            <div class="tictactoe-cell" data-index="0"></div>
+            <div class="tictactoe-cell" data-index="1"></div>
+            <div class="tictactoe-cell" data-index="2"></div>
+            <div class="tictactoe-cell" data-index="3"></div>
+            <div class="tictactoe-cell" data-index="4"></div>
+            <div class="tictactoe-cell" data-index="5"></div>
+            <div class="tictactoe-cell" data-index="6"></div>
+            <div class="tictactoe-cell" data-index="7"></div>
+            <div class="tictactoe-cell" data-index="8"></div>
+        </div>
+
+        <div class="game-controls">
+            <button id="newGameBtn" class="btn btn-primary">New Game</button>
+            <button id="feedbackBtn" class="btn btn-secondary" style="display: none;">Leave Feedback</button>
+        </div>
+
+        <div class="game-instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>You play as <strong>X</strong>, computer plays as <strong>O</strong></li>
+                <li>Click on any empty cell to make your move</li>
+                <li>Get three in a row (horizontal, vertical, or diagonal) to win</li>
+                <li>Block the computer from getting three in a row</li>
+            </ul>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tictactoe.js') }}"></script>
+{% endblock %}

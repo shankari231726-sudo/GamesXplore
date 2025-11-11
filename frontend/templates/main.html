@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Home - GamesXplore{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="site-title">🎮 GamesXplore</h1>
+            <div class="user-info">
+                <span class="welcome-text">Welcome, <strong id="userName">User</strong></span>
+                <span class="user-email" id="userEmail">user@example.com</span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="games-section">
+            <h2 class="section-title">Choose Your Game</h2>
+            <p class="section-subtitle">Select a game below and start playing!</p>
+            
+            <div id="gamesGrid" class="games-grid">
+                <!-- Game cards will be dynamically loaded here -->
+                <div class="loading">Loading games...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 GamesXplore. All rights reserved.</p>
+    </footer>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
